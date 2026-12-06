@@ -401,6 +401,15 @@ body {
   font-weight: var(--shiki-dark-font-weight, inherit);
 }
 
+/* Rendered ```mermaid diagrams (Base.astro swaps the Shiki pane out). */
+.mermaid-figure {
+  @apply mt-0 mb-[1em] flex justify-center overflow-x-auto rounded-xl bg-secondary p-5;
+}
+.mermaid-figure svg {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Copy button injected per pane - pure CSS show/hide */
 .code-copy {
   @apply absolute top-2 right-2 z-1 inline-flex h-7.5 items-center rounded-lg border border-border bg-card px-2.5 text-xs text-muted-foreground transition-opacity hover:text-foreground;

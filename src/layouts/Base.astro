@@ -108,6 +108,39 @@ const bootScript = `
 
     <SearchPalette client:idle />
 
+    <script>
+      // ```mermaid blocks arrive as Shiki panes; swap each for its diagram.
+      // Mermaid is heavy, so it is fetched only on pages that have one.
+      async function renderDiagrams(panes: HTMLElement[]) {
+        const { default: mermaid } = await import("mermaid");
+        const diagrams = panes.map((el) => ({ el, source: el.querySelector("code")?.textContent ?? "" }));
+        let theme = "";
+        const render = async () => {
+          const next = document.documentElement.classList.contains("dark") ? "dark" : "neutral";
+          if (next === theme) return; // <html> class also flips for pane toggles
+          theme = next;
+          mermaid.initialize({ startOnLoad: false, theme });
+          for (const [i, d] of diagrams.entries()) {
+            try {
+              const { svg } = await mermaid.render(`mermaid-${i}`, d.source);
+              const figure = document.createElement("figure");
+              figure.className = "mermaid-figure";
+              figure.innerHTML = svg;
+              d.el.replaceWith(figure);
+              d.el = figure;
+            } catch (err) {
+              console.warn("Mermaid diagram failed to render; showing its source.", err);
+            }
+          }
+        };
+        await render();
+        new MutationObserver(render).observe(document.documentElement, { attributeFilter: ["class"] });
+      }
+
+      const panes = [...document.querySelectorAll<HTMLElement>('.doc-prose pre[data-language="mermaid"]')];
+      if (panes.length) renderDiagrams(panes);
+    </script>
+
     <script is:inline>
       (() => {
         const root = document.documentElement;
