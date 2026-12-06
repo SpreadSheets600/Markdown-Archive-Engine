@@ -195,6 +195,10 @@ glob-loader ids, so it github-slugs each segment exactly as Astro does
 - **Code blocks:** `white-space: pre` (never wrap), ligatures off,
   copy button shown on pane hover via CSS, right padding reserved so the
   button never covers text.
+- **Diagrams:** ```` ```mermaid ```` blocks stay Shiki panes in the HTML;
+  a script in `Base.astro` swaps them for SVG, importing `mermaid` lazily
+  (only pages with a diagram load it) and re-rendering on theme change. A
+  diagram that fails to parse keeps showing its source.
 - **Search UI:** borderless input row, result rows show title → clamped
   excerpt with `<mark>` highlights → mono path line.
 - **Content repos:** docs live in their README/MIGRATING.md; keep them in

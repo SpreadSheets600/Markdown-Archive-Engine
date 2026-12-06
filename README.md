@@ -2,22 +2,34 @@
 
 Turn any folder of Markdown into a quiet, fast reading site on GitHub Pages.
 
-Files on the left, the note in the middle, its outline on the right — light
+Files on the left, the note in the middle, its outline on the right - light
 and dark, full-text search, and nothing to configure. Your content stays in
 its own repository; this engine only builds it.
 
+## How it works
+
+```mermaid
+flowchart TD
+    content["Content repo<br/>Markdown, code, PDFs"] -- push to main --> ci["GitHub Actions"]
+    engine["This engine"] -- checked out --> ci
+    ci --> build["astro build + Pagefind<br/>links, Shiki, Mermaid, search index"]
+    build -- publish --> pages["gh-pages branch"]
+    pages --> site["you.github.io/repo"]
 ```
-content repo (main)  ──CI──▶  gh-pages  ──▶  https://you.github.io/repo
-```
+
+Every push to a content repo rebuilds its site. The content repo holds only
+Markdown and files; the engine is checked out fresh by CI, so all sites pick
+up engine updates on their next build.
 
 ## Features
 
-- **Three-pane reader** — collapsible file explorer and outline, frosted header, mobile sheets
-- **Search** — Pagefind full-text index, <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd>
-- **Code** — Shiki highlighting in both themes, copy buttons, no line wrapping
-- **Links just work** — relative `.md` links (with `#anchors`) become site routes
-- **Files too** — images, PDFs and sources are published and shown beside their note
-- **Zero config** — the root `README.md` is the homepage; its `#` heading names the site
+- **Three-pane reader** - collapsible file explorer and outline, frosted header, mobile sheets
+- **Search** - Pagefind full-text index, <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd>
+- **Code** - Shiki highlighting in both themes, copy buttons, no line wrapping
+- **Diagrams** - fenced `mermaid` blocks render as diagrams, in both themes
+- **Links just work** - relative `.md` links (with `#anchors`) become site routes
+- **Files too** - images, PDFs and sources are published and shown beside their note
+- **Zero config** - the root `README.md` is the homepage; its `#` heading names the site
 
 ## Quick start
 
@@ -69,13 +81,13 @@ url=https://you.github.io
 
 ## Troubleshooting
 
-- **Every page 404s** — `base` doesn't match the repo name, or Pages isn't serving `gh-pages`.
-- **"Search index unavailable"** — the build skipped Pagefind; always use `npm run build`.
-- **Stale content in dev** — delete `.astro/` and restart.
+- **Every page 404s** - `base` doesn't match the repo name, or Pages isn't serving `gh-pages`.
+- **"Search index unavailable"** - the build skipped Pagefind; always use `npm run build`.
+- **Stale content in dev** - delete `.astro/` and restart.
 
 ## Contributing
 
-Agents and maintainers: read [`AGENTS.md`](AGENTS.md) first — it records the
+Agents and maintainers: read [`AGENTS.md`](AGENTS.md) first - it records the
 architecture, known pitfalls and the release checklist.
 
 ## License
