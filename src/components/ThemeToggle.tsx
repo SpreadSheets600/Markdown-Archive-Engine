@@ -17,7 +17,7 @@ export function ThemeToggle() {
 
   useEffect(() => {
     setTheme(
-      (localStorage.getItem("archive-theme") as Theme | null) ?? "dark",
+      (localStorage.getItem("archive-theme") as Theme | null) ?? "system",
     );
   }, []);
 
@@ -37,7 +37,7 @@ export function ThemeToggle() {
     <div
       role="radiogroup"
       aria-label="Color theme"
-      className="flex items-center gap-0.5 rounded-lg border border-border bg-card p-0.5"
+      className="flex items-center gap-0.5 rounded-lg bg-muted p-0.5"
     >
       {options.map(({ value, icon: Icon, label }) => (
         <button
@@ -49,7 +49,7 @@ export function ThemeToggle() {
           onClick={() => pick(value)}
           className={`rounded-md p-1.5 transition-colors ${
             theme === value
-              ? "bg-accent text-accent-foreground"
+              ? "bg-card text-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground"
           }`}
         >
