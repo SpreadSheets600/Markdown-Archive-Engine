@@ -30,7 +30,11 @@ Data flow on every push to a content repo's `main`:
 4. `npm ci && npm run build` inside `engine/` → `engine/dist/`.
 5. `dist/` is force-pushed to the content repo's `gh-pages`.
 
-**Rule:** never commit generated output to `main` of either repo. The
+**Rule:** never commit generated output to `main` of either repo.
+
+The engine also documents itself: `.github/workflows/docs.yml` builds this
+repository with no `.contentdir` (content root = repo root; tooling dirs
+are skipped), publishing README.md + AGENTS.md to this repo's `gh-pages`. The
 only artifact that lands on a branch is `gh-pages`, produced by CI.
 
 ---
@@ -46,11 +50,14 @@ src/lib/tree.ts           builds the sidebar tree from collection entries
 src/lib/assets.js         non-Markdown asset discovery for AssetGrid
 src/lib/rehype-md-links.mjs  rewrites .md links → site routes (anchors preserved)
 src/components/FileTree.astro   recursive <details> explorer (HTML string builder)
-src/components/Header.astro     navbar + search triggers (#search-trigger,
-                                #search-trigger-mobile dispatch archive:open-search)
+src/components/Header.astro     frosted bar over the note: pane toggles
+                                ([data-toggle]), "folder / Title", search
 src/components/SearchPalette.tsx cmdk dialog; lazy-loads Pagefind at runtime
-src/components/Toc.astro        scroll-spy table of contents
-src/layouts/Base.astro          theme boot script, mobile drawer logic, copy buttons
+src/components/Toc.astro        outline pane with scroll-spy ([data-active])
+src/layouts/Base.astro          three-pane shell (files | note | outline),
+                                theme boot script, pane/sheet logic, copy
+                                buttons; every [data-search] button dispatches
+                                archive:open-search
 src/styles/global.css           tokens, prose styles, code-block CSS (see §5)
 install.sh                      scaffolder for new content repos
 template/workflow.yml           canonical CI workflow
@@ -110,7 +117,7 @@ Astro emits light colors as **inline `color:` styles** plus only a
 - Light mode needs **no CSS overrides** - inline styles are correct.
 - Dark mode switches via:
   ```css
-  .dark .doc-prose .astro-code { background-color: var(--shiki-dark-bg,#24292e) !important; }
+  .doc-prose .astro-code { background-color: var(--secondary) !important; } /* both themes */
   .dark .doc-prose .astro-code span {
     color: var(--shiki-dark) !important;
     font-weight: var(--shiki-dark-font-weight, inherit);
@@ -160,6 +167,14 @@ fail (its trailing-slash mismatch hid that). Always compare folders and
 document dirs through `folderKey()` (`src/lib/tree.ts`); display the
 real-cased name from `listDirNames()` (`src/lib/assets.js`).
 
+### 4.8 Register rehype plugins as `[plugin, options]`
+`rehypePlugins: [rehypeMdLinks({ base })]` hands unified the *transformer*;
+unified calls it once as an attacher with no tree, it returns `undefined`,
+and no link is ever rewritten - silently. Use
+`[[rehypeMdLinks, { base }]]`. The rewriter's routes must match the
+glob-loader ids, so it github-slugs each segment exactly as Astro does
+(`AGENTS.md` -> `/agents`).
+
 ---
 
 ## 5. Conventions
@@ -168,8 +183,15 @@ real-cased name from `listDirNames()` (`src/lib/assets.js`).
   inline Phosphor regular-weight SVG paths - `viewBox="0 0 256 256"`,
   `fill="currentColor"` - in `.astro` templates). No emoji-as-icons, no
   other icon sets (lucide was removed).
-- **Color:** pure shadcn/ui neutral tokens (`background`, `foreground`,
-  `muted`, `border`, …). No bespoke palette colors in components.
+- **Look:** modeled on vault-to-site's reader (macOS-like): system font
+  stack, `#f5f5f7` sidebars, system-blue accent, 272px panes, 52px frosted
+  header, 720px note column.
+- **Color:** shadcn/ui token names only (`background`, `foreground`,
+  `muted`, `border`, `sidebar`, …), valued in `global.css`. No bespoke
+  palette colors in components.
+- **Layering:** `global.css` component rules (`.doc-prose`, `.tree-row`, …)
+  are unlayered and beat Tailwind utilities. Keep non-prose UI (asset
+  cards, prev/next) outside `article.doc-prose`.
 - **Code blocks:** `white-space: pre` (never wrap), ligatures off,
   copy button shown on pane hover via CSS, right padding reserved so the
   button never covers text.
@@ -199,9 +221,10 @@ Then drive a real browser (Playwright/Puppeteer). Minimum assertions:
 4. Type a known term → results render (wait ≥ 2–3 s for the wasm index).
 5. Press Enter on a result → lands on that document (HTTP 200).
 6. Ctrl/Cmd+K opens the palette.
-7. Desktop: sidebar collapse toggle works.
-8. Mobile viewport (≤ 768 px): hamburger opens sheet; panel visibly
-   slides in (`x == 0`); its search button opens the palette.
+7. Desktop: both pane toggles collapse/expand and persist across reloads.
+8. Mobile viewport (< 1024 px): the files toggle opens a sheet that
+   visibly slides in (`x == 0`) above the scrim; its search button opens
+   the palette; the outline sheet opens from the right.
 9. Both themes: open any code block, confirm multiple distinct computed
    token colors (e.g. `getComputedStyle(span).color`) in light AND dark.
 10. Multi-line fenced blocks render one line per visual row, no wrapping.
