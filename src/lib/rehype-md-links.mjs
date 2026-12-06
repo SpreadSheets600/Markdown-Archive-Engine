@@ -1,4 +1,5 @@
 import path from "node:path";
+import { slug as githubSlug } from "github-slugger";
 import { getContentDir, getSiteBase } from "./content-dir.mjs";
 
 /**
@@ -12,13 +13,20 @@ import { getContentDir, getSiteBase } from "./content-dir.mjs";
  * Absolute URLs, protocol links and hash links pass through untouched.
  */
 
-function routeForDoc(id) {
-  if (/^readme\.md$/i.test(id)) return "/";
-  const stripped = id
-    .replace(/\/readme\.md$/i, "")
+/**
+ * Page route for a Markdown path. Mirrors Astro's glob-loader ids, which
+ * github-slug every segment ("Assignment 1/AGENTS.md" -> "assignment-1/agents"),
+ * so the link lands on the page that was actually built.
+ */
+function routeForDoc(file) {
+  const stem = file
     .replace(/\.md$/i, "")
-    .replace(/\/+$/, "");
-  return `/${stripped}`.replace(/\/+$/, "") || "/";
+    .split("/")
+    .filter(Boolean)
+    .map((segment) => githubSlug(segment))
+    .join("/")
+    .replace(/(^|\/)readme$/, "");
+  return `/${stem}`;
 }
 
 function normalize(p) {
@@ -43,7 +51,8 @@ function rewriteHref(href, docId) {
   const resolved = normalize(`${dir}${decodeURI(linkPath)}`);
   const base = getSiteBase();
   const prefix = !base || base === "/" ? "" : base;
-  if (/\.md$/i.test(resolved))
+  // A folder link ("notes/") opens that folder's README page.
+  if (/\.md$/i.test(resolved) || linkPath.endsWith("/"))
     return `${prefix}${routeForDoc(resolved)}${suffix}`;
   // Any other file format: served verbatim next to its document.
   return `${prefix}/${resolved}${suffix}`;
