@@ -1,6 +1,5 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Toc from "@/components/Toc.astro";
 import AssetGrid from "@/components/AssetGrid.astro";
 import { getCollection, render } from "astro:content";
 import { SITE } from "@/lib/config";
@@ -13,18 +12,9 @@ if (!home) throw new Error("Root README.md missing - it renders the homepage.");
 const { Content, headings } = await render(home);
 ---
 
-<Base title={SITE.title} currentId="readme">
-  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-8 sm:py-14">
-    <div class="grid items-start gap-12 xl:grid-cols-[minmax(0,1fr)_15rem]">
-      <article class="doc-prose home-doc min-w-0 max-w-3xl">
-        <Content />
-        <AssetGrid assets={await listAssets()} dir="." />
-      </article>
-      <aside
-        class="sticky top-24 hidden max-h-[calc(100svh-7rem)] overflow-y-auto scroll-thin xl:block"
-      >
-        <Toc headings={headings.filter((h) => h.depth >= 2 && h.depth <= 3)} />
-      </aside>
-    </div>
-  </main>
+<Base title={SITE.title} currentId="readme" headings={headings}>
+  <article class="doc-prose">
+    <Content />
+  </article>
+  <AssetGrid assets={await listAssets()} dir="." />
 </Base>

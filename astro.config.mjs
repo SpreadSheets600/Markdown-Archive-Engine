@@ -5,6 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getContentDir, getSiteBase, getSiteUrl, TOOLING_DIRS, TOOLING_FILES } from "./src/lib/content-dir.mjs";
+import { rehypeMdLinks } from "./src/lib/rehype-md-links.mjs";
 
 const src = fileURLToPath(new URL("./src", import.meta.url));
 const CONTENT_DIR = getContentDir();
@@ -75,9 +76,8 @@ export default defineConfig({
     },
   },
   markdown: {
-    rehypePlugins: [
-      (await import("./src/lib/rehype-md-links.mjs")).rehypeMdLinks({ base: RESOLVED_BASE }),
-    ],
+    // [plugin, options]: unified calls the plugin to get the transformer.
+    rehypePlugins: [[rehypeMdLinks, { base: RESOLVED_BASE }]],
     shikiConfig: {
       themes: {
         light: "github-light",

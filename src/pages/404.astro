@@ -1,12 +1,9 @@
 ---
 import Base from "@/layouts/Base.astro";
-import { SITE } from "@/lib/config";
 ---
 
 <Base title="Not found">
-  <main
-    class="mx-auto flex min-h-[60vh] w-full max-w-6xl flex-col items-center justify-center px-4 py-16 text-center"
-  >
+  <div class="flex min-h-[60vh] flex-col items-center justify-center text-center">
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">404</h1>
     <p class="mt-4 max-w-md text-muted-foreground">
       No such file or directory. It may have been moved or renamed in the
@@ -18,5 +15,5 @@ import { SITE } from "@/lib/config";
     >
       Back to the archive
     </a>
-  </main>
+  </div>
 </Base>
