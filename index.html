@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Turn any folder of Markdown into a quiet, fast reading site on GitHub Pages."><link rel="icon" href="/Markdown-Archive-Engine/favicon.svg"><title>Markdown Archive Engine</title><script>
+(() => {
+  const root = document.documentElement;
+  try {
+    const saved = localStorage.getItem("archive-theme") || "system";
+    const dark =
+      saved === "dark" ||
+      (saved === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    root.classList.toggle("dark", dark);
+    root.classList.toggle("left-closed", localStorage.getItem("archive-left") === "closed");
+    root.classList.toggle("right-closed", localStorage.getItem("archive-right") === "closed");
+  } catch { root.classList.remove("dark"); }
+})();
+</script><link rel="stylesheet" href="/Markdown-Archive-Engine/_astro/_slug_.BBRRspiO.css"></head> <body class="h-dvh overflow-hidden"> <div class="fixed inset-0 flex"> <aside id="pane-left" class="pane border-e border-sidebar-border" aria-label="Files"> <div class="flex h-13 shrink-0 items-center gap-0.5 ps-4.5 pe-2.5"> <a href="/Markdown-Archive-Engine" class="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-[-0.01em]"> Markdown Archive Engine </a> <button type="button" data-search class="icon-btn" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px]" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></button> </div> <nav class="scroll-thin flex-1 overflow-y-auto px-2.5 pt-0.5 pb-6"> <a href="/Markdown-Archive-Engine/agents" class="tree-row"><span class="min-w-0 truncate">AGENTS</span></a><a href="/Markdown-Archive-Engine/" aria-current="page" class="tree-row"><span class="min-w-0 truncate">README</span></a><a href="/Markdown-Archive-Engine/LICENSE" class="tree-row"><span class="min-w-0 truncate">LICENSE</span></a> </nav> <div class="flex shrink-0 items-center justify-between border-t border-sidebar-border px-2.5 py-2"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="1P9BIf" prefix="r3" component-url="/Markdown-Archive-Engine/_astro/ThemeToggle.Cx43PJBO.js" component-export="default" renderer-url="/Markdown-Archive-Engine/_astro/client.Bi4Duzzb.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ThemeToggle&quot;,&quot;value&quot;:true}" await-children><div role="radiogroup" aria-label="Color theme" class="flex items-center gap-0.5 rounded-lg bg-muted p-0.5"><button role="radio" aria-checked="false" aria-label="Light" title="Light" class="rounded-md p-1.5 transition-colors text-muted-foreground hover:text-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"></path></svg></button><button role="radio" aria-checked="false" aria-label="Dark" title="Dark" class="rounded-md p-1.5 transition-colors text-muted-foreground hover:text-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"></path></svg></button><button role="radio" aria-checked="true" aria-label="System" title="System" class="rounded-md p-1.5 transition-colors bg-card text-foreground shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Z"></path></svg></button></div><!--astro:end--></astro-island> <a href="https://github.com/SpreadSheets600/Markdown-Archive-Engine" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" class="icon-btn"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px]" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a> </div> </aside> <div class="relative flex min-w-0 flex-1 flex-col"> <header class="absolute inset-x-0 top-0 z-10 flex h-13 items-center gap-1 border-b border-border bg-(--header-glass) px-2.5 backdrop-blur-xl backdrop-saturate-180"> <button type="button" data-toggle="left" class="icon-btn" aria-label="Toggle files"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px]" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"/></svg></button> <div class="flex min-w-0 flex-1 items-baseline justify-center overflow-hidden px-2 text-sm whitespace-nowrap">  <span class="min-w-0 truncate font-semibold">Markdown Archive Engine</span> </div> <button type="button" data-search class="icon-btn" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px]" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></button> <button type="button" data-toggle="right" class="icon-btn" aria-label="Toggle outline"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px] -scale-x-100" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"/></svg></button> </header> <div id="doc-scroll" class="scroll-thin h-full overflow-y-auto px-5.5 pt-13 sm:px-11"> <main class="mx-auto max-w-180 pt-6 pb-24 sm:pt-9">  <article class="doc-prose"> <h1 id="markdown-archive-engine">Markdown Archive Engine</h1>
+<p>Turn any folder of Markdown into a quiet, fast reading site on GitHub Pages.</p>
+<p>Files on the left, the note in the middle, its outline on the right - light
+and dark, full-text search, and nothing to configure. Your content stays in
+its own repository; this engine only builds it.</p>
+<h2 id="how-it-works">How it works</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">flowchart TD</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    content["Content repo&#x3C;br/>Markdown, code, PDFs"] -- push to main --> ci["GitHub Actions"]</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    engine["This engine"] -- checked out --> ci</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    ci --> build["astro build + Pagefind&#x3C;br/>links, Shiki, Mermaid, search index"]</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    build -- publish --> pages["gh-pages branch"]</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    pages --> site["you.github.io/repo"]</span></span></code></pre>
+<p>Every push to a content repo rebuilds its site. The content repo holds only
+Markdown and files; the engine is checked out fresh by CI, so all sites pick
+up engine updates on their next build.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Three-pane reader</strong> - collapsible file explorer and outline, frosted header, mobile sheets</li>
+<li><strong>Search</strong> - Pagefind full-text index, <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd></li>
+<li><strong>Code</strong> - Shiki highlighting in both themes, copy buttons, no line wrapping</li>
+<li><strong>Diagrams</strong> - fenced <code>mermaid</code> blocks render as diagrams, in both themes</li>
+<li><strong>Links just work</strong> - relative <code>.md</code> links (with <code>#anchors</code>) become site routes</li>
+<li><strong>Files too</strong> - images, PDFs and sources are published and shown beside their note</li>
+<li><strong>Zero config</strong> - the root <code>README.md</code> is the homepage; its <code>#</code> heading names the site</li>
+</ul>
+<h2 id="quick-start">Quick start</h2>
+<p>Scaffold a new archive:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">curl</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -fsSL</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> https://raw.githubusercontent.com/SpreadSheets600/markdown-archive-engine/main/install.sh</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  |</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> bash</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -s</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> my-archive</span></span></code></pre>
+<p>Or adopt an existing Markdown repo:</p>
+<ol>
+<li>Copy <a href="https://github.com/SpreadSheets600/markdown-archive-engine/blob/main/template/workflow.yml"><code>template/workflow.yml</code></a> to <code>.github/workflows/docs.yml</code>.</li>
+<li>Push to <code>main</code>.</li>
+<li>In <strong>Settings → Pages</strong>, deploy from the <code>gh-pages</code> branch.</li>
+</ol>
+<p>Pin the workflow’s <code>ref:</code> to a release tag to freeze the engine version.</p>
+<h2 id="writing-content">Writing content</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>You write</th><th>You get</th></tr></thead><tbody><tr><td><code>README.md</code> at the root</td><td>The homepage</td></tr><tr><td><code>notes/sorting.md</code></td><td><code>/notes/sorting</code></td></tr><tr><td><code>notes/README.md</code></td><td><code>/notes</code></td></tr><tr><td><code>[see](notes/sorting.md#complexity)</code></td><td>A working site link</td></tr><tr><td><code>![](diagram.png)</code>, <code>lab.pdf</code>, <code>main.c</code></td><td>Published as-is, listed under the note</td></tr></tbody></table>
+<h2 id="local-preview">Local preview</h2>
+<p>With the engine checked out next to your content (the installer puts it in
+<code>.engine/</code>):</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> .engine</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dev</span><span style="color:#6A737D;--shiki-dark:#6A737D">       # live preview</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="color:#6A737D;--shiki-dark:#6A737D">     # astro build + search index → dist/</span></span></code></pre>
+<p>Point the engine at your content with a <code>.contentdir</code> file in the engine
+folder (<code>SITE_BASE</code> / <code>SITE_URL</code> env vars override <code>base</code> / <code>url</code>):</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ini"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">dir</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=..                      </span><span style="color:#6A737D;--shiki-dark:#6A737D"># content root, relative to the engine</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">base</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=/my-archive            </span><span style="color:#6A737D;--shiki-dark:#6A737D"># repo name for project pages; empty for user sites</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">url</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=https://you.github.io</span></span></code></pre>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>Every page 404s</strong> - <code>base</code> doesn’t match the repo name, or Pages isn’t serving <code>gh-pages</code>.</li>
+<li><strong>“Search index unavailable”</strong> - the build skipped Pagefind; always use <code>npm run build</code>.</li>
+<li><strong>Stale content in dev</strong> - delete <code>.astro/</code> and restart.</li>
+</ul>
+<h2 id="contributing">Contributing</h2>
+<p>Agents and maintainers: read <a href="/Markdown-Archive-Engine/agents"><code>AGENTS.md</code></a> first - it records the
+architecture, known pitfalls and the release checklist.</p>
+<h2 id="license">License</h2>
+<p><a href="/Markdown-Archive-Engine/LICENSE">MIT</a></p> </article> <section class="mt-16 border-t border-border pt-8"><h2 class="mb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+Files in this folder
+</h2><p class="mb-5 text-sm text-muted-foreground">
+Attachments that ship next to this document.
+</p><ul class="asset-grid grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"><li><a href="/Markdown-Archive-Engine/LICENSE" class="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"><span class="flex aspect-video items-center justify-center border-b border-border bg-secondary/50"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"></path></svg></span><span class="min-w-0 px-3 py-2.5"><span class="block truncate font-mono text-xs font-medium group-hover:text-primary">LICENSE</span><span class="mt-0.5 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">file · 1.0 KB</span></span></a></li></ul></section>  </main> </div> </div> <aside id="pane-right" class="pane scroll-thin overflow-y-auto border-s border-sidebar-border px-2.5 pb-6"> <nav aria-label="Outline"> <p class="flex h-13 items-end px-2.5 pb-2 text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">Outline</p> <ul> <li> <a href="#how-it-works" data-toc-link="how-it-works" class="toc-link"> How it works </a> </li><li> <a href="#features" data-toc-link="features" class="toc-link"> Features </a> </li><li> <a href="#quick-start" data-toc-link="quick-start" class="toc-link"> Quick start </a> </li><li> <a href="#writing-content" data-toc-link="writing-content" class="toc-link"> Writing content </a> </li><li> <a href="#local-preview" data-toc-link="local-preview" class="toc-link"> Local preview </a> </li><li> <a href="#troubleshooting" data-toc-link="troubleshooting" class="toc-link"> Troubleshooting </a> </li><li> <a href="#contributing" data-toc-link="contributing" class="toc-link"> Contributing </a> </li><li> <a href="#license" data-toc-link="license" class="toc-link"> License </a> </li> </ul> </nav> <script type="module">const o=document.querySelectorAll("[data-toc-link]"),r=new Map([...o].map(e=>[e.dataset.tocLink,e])),c=e=>{o.forEach(t=>t.removeAttribute("data-active")),r.get(e)?.setAttribute("data-active","")},n=new IntersectionObserver(e=>{for(const t of e)t.isIntersecting&&c(t.target.id)},{rootMargin:"-15% 0px -70% 0px"});document.querySelectorAll(".doc-prose :where(h2, h3)[id]").forEach(e=>n.observe(e));</script> </aside> <!-- Inside the fixed shell: it is its own stacking context, so the
+           scrim must share it to sit between the note and the sheets. --> <div id="scrim" class="pointer-events-none fixed inset-0 z-40 bg-black/25 opacity-0 transition-opacity duration-200 lg:hidden"></div> </div> <script>(()=>{var l=(n,t)=>{let i=async()=>{await(await n())()},e=typeof t.value=="object"?t.value:void 0,s={timeout:e==null?void 0:e.timeout};"requestIdleCallback"in window?window.requestIdleCallback(i,s):setTimeout(i,s.timeout||200)};(self.Astro||(self.Astro={})).idle=l;window.dispatchEvent(new Event("astro:idle"));})();</script><astro-island uid="110DUp" prefix="r4" component-url="/Markdown-Archive-Engine/_astro/SearchPalette.DYGhZFjg.js" component-export="default" renderer-url="/Markdown-Archive-Engine/_astro/client.Bi4Duzzb.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;SearchPalette&quot;,&quot;value&quot;:true}"></astro-island> <script type="module" src="/Markdown-Archive-Engine/_astro/Base.astro_astro_type_script_index_0_lang.8t9esKCt.js"></script> <script>
+      (() => {
+        const root = document.documentElement;
+        const scrim = document.getElementById("scrim");
+        const desktop = matchMedia("(min-width: 1024px)");
+        const panes = {
+          left: document.getElementById("pane-left"),
+          right: document.getElementById("pane-right"),
+        };
+
+        /* Mobile sheets: one open at a time, slide driven by [data-open] in CSS. */
+        const closeSheets = () => {
+          Object.values(panes).forEach((p) => p?.removeAttribute("data-open"));
+          scrim.removeAttribute("data-open");
+        };
+        const toggle = (side) => {
+          const pane = panes[side];
+          if (!pane) return;
+          if (desktop.matches) {
+            const closed = root.classList.toggle(`${side}-closed`);
+            localStorage.setItem(`archive-${side}`, closed ? "closed" : "open");
+            return;
+          }
+          const opening = !pane.hasAttribute("data-open");
+          closeSheets();
+          if (!opening) return;
+          pane.setAttribute("data-open", "");
+          scrim.setAttribute("data-open", "");
+        };
+
+        document.querySelectorAll("[data-toggle]").forEach((btn) =>
+          btn.addEventListener("click", () => toggle(btn.dataset.toggle)),
+        );
+        scrim.addEventListener("click", closeSheets);
+        desktop.addEventListener("change", closeSheets);
+        Object.values(panes).forEach((p) =>
+          p?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeSheets)),
+        );
+        window.addEventListener("keydown", (e) => e.key === "Escape" && closeSheets());
+
+        /* Search buttons dispatch to the React island */
+        document.querySelectorAll("[data-search]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            closeSheets();
+            window.dispatchEvent(new CustomEvent("archive:open-search"));
+          }),
+        );
+
+        /* Copy buttons on code panes */
+        document.querySelectorAll(".doc-prose .astro-code").forEach((block) => {
+          const btn = document.createElement("button");
+          btn.className = "code-copy";
+          btn.textContent = "Copy";
+          block.appendChild(btn);
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(
+                block.querySelector("code")?.innerText ?? "",
+              );
+              btn.textContent = "Copied";
+              setTimeout(() => (btn.textContent = "Copy"), 1400);
+            } catch {}
+          });
+        });
+      })();
+    </script> </body> </html>

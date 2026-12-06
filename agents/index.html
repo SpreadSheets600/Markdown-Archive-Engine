@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Turn any folder of Markdown into a quiet, fast reading site on GitHub Pages."><link rel="icon" href="/Markdown-Archive-Engine/favicon.svg"><title>AGENTS.md - Playbook for AI Coding Agents · Markdown Archive Engine</title><script>
+(() => {
+  const root = document.documentElement;
+  try {
+    const saved = localStorage.getItem("archive-theme") || "system";
+    const dark =
+      saved === "dark" ||
+      (saved === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    root.classList.toggle("dark", dark);
+    root.classList.toggle("left-closed", localStorage.getItem("archive-left") === "closed");
+    root.classList.toggle("right-closed", localStorage.getItem("archive-right") === "closed");
+  } catch { root.classList.remove("dark"); }
+})();
+</script><link rel="stylesheet" href="/Markdown-Archive-Engine/_astro/_slug_.BBRRspiO.css"></head> <body class="h-dvh overflow-hidden"> <div class="fixed inset-0 flex"> <aside id="pane-left" class="pane border-e border-sidebar-border" aria-label="Files"> <div class="flex h-13 shrink-0 items-center gap-0.5 ps-4.5 pe-2.5"> <a href="/Markdown-Archive-Engine" class="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-[-0.01em]"> Markdown Archive Engine </a> <button type="button" data-search class="icon-btn" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px]" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></button> </div> <nav class="scroll-thin flex-1 overflow-y-auto px-2.5 pt-0.5 pb-6"> <a href="/Markdown-Archive-Engine/agents" aria-current="page" class="tree-row"><span class="min-w-0 truncate">AGENTS</span></a><a href="/Markdown-Archive-Engine/" class="tree-row"><span class="min-w-0 truncate">README</span></a><a href="/Markdown-Archive-Engine/LICENSE" class="tree-row"><span class="min-w-0 truncate">LICENSE</span></a> </nav> <div class="flex shrink-0 items-center justify-between border-t border-sidebar-border px-2.5 py-2"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="1P9BIf" prefix="r3" component-url="/Markdown-Archive-Engine/_astro/ThemeToggle.Cx43PJBO.js" component-export="default" renderer-url="/Markdown-Archive-Engine/_astro/client.Bi4Duzzb.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ThemeToggle&quot;,&quot;value&quot;:true}" await-children><div role="radiogroup" aria-label="Color theme" class="flex items-center gap-0.5 rounded-lg bg-muted p-0.5"><button role="radio" aria-checked="false" aria-label="Light" title="Light" class="rounded-md p-1.5 transition-colors text-muted-foreground hover:text-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"></path></svg></button><button role="radio" aria-checked="false" aria-label="Dark" title="Dark" class="rounded-md p-1.5 transition-colors text-muted-foreground hover:text-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"></path></svg></button><button role="radio" aria-checked="true" aria-label="System" title="System" class="rounded-md p-1.5 transition-colors bg-card text-foreground shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256" class="size-4"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Z"></path></svg></button></div><!--astro:end--></astro-island> <a href="https://github.com/SpreadSheets600/Markdown-Archive-Engine" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" class="icon-btn"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px]" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a> </div> </aside> <div class="relative flex min-w-0 flex-1 flex-col"> <header class="absolute inset-x-0 top-0 z-10 flex h-13 items-center gap-1 border-b border-border bg-(--header-glass) px-2.5 backdrop-blur-xl backdrop-saturate-180"> <button type="button" data-toggle="left" class="icon-btn" aria-label="Toggle files"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px]" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"/></svg></button> <div class="flex min-w-0 flex-1 items-baseline justify-center overflow-hidden px-2 text-sm whitespace-nowrap">  <span class="min-w-0 truncate font-semibold">AGENTS.md - Playbook for AI Coding Agents</span> </div> <button type="button" data-search class="icon-btn" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px]" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></button> <button type="button" data-toggle="right" class="icon-btn" aria-label="Toggle outline"><svg xmlns="http://www.w3.org/2000/svg" class="size-[18px] -scale-x-100" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"/></svg></button> </header> <div id="doc-scroll" class="scroll-thin h-full overflow-y-auto px-5.5 pt-13 sm:px-11"> <main class="mx-auto max-w-180 pt-6 pb-24 sm:pt-9">  <article class="doc-prose"> <h1 id="agentsmd---playbook-for-ai-coding-agents">AGENTS.md - Playbook for AI Coding Agents</h1>
+<p>This file is written for autonomous coding agents (Claude Code, Codex,
+Cursor, Copilot Workspace, …) that maintain <strong>markdown-archive-engine</strong>
+and the content repositories built on it. It encodes everything learned
+while building and debugging the engine so you don’t rediscover it.</p>
+<p>Read this file top-to-bottom before making changes. Follow the
+verification checklist before declaring any task done.</p>
+<hr>
+<h2 id="1-system-architecture">1. System architecture</h2>
+<p>There are always (at least) two repositories:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Repo</th><th>Branch</th><th>Contains</th></tr></thead><tbody><tr><td>Content repo (e.g. <code>Operating-Systems-Programs</code>)</td><td><code>main</code></td><td>Markdown, images, PDFs - nothing else</td></tr><tr><td>Content repo</td><td><code>gh-pages</code></td><td>Build output; written only by CI</td></tr><tr><td>This engine (<code>markdown-archive-engine</code>)</td><td><code>main</code> (+ tags <code>vX.Y.Z</code>)</td><td>Astro site generator</td></tr></tbody></table>
+<p>Data flow on every push to a content repo’s <code>main</code>:</p>
+<ol>
+<li>CI checks out the content repo at workspace root.</li>
+<li>CI checks out this engine into <code>engine/</code> (pin <code>ref:</code> to a tag in
+production).</li>
+<li>CI writes <code>engine/.contentdir</code> (<code>dir=..</code>, <code>base=/&#x3C;repo-name></code>,
+<code>url=https://&#x3C;owner>.github.io</code>).</li>
+<li><code>npm ci &#x26;&#x26; npm run build</code> inside <code>engine/</code> → <code>engine/dist/</code>.</li>
+<li><code>dist/</code> is force-pushed to the content repo’s <code>gh-pages</code>.</li>
+</ol>
+<p><strong>Rule:</strong> never commit generated output to <code>main</code> of either repo.</p>
+<p>The engine also documents itself: <code>.github/workflows/docs.yml</code> builds this
+repository with no <code>.contentdir</code> (content root = repo root; tooling dirs
+are skipped), publishing README.md + AGENTS.md to this repo’s <code>gh-pages</code>. The
+only artifact that lands on a branch is <code>gh-pages</code>, produced by CI.</p>
+<hr>
+<h2 id="2-engine-repo-map">2. Engine repo map</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>astro.config.mjs          RESOLVED_BASE resolution, Shiki themes, static mirror</span></span>
+<span class="line"><span>src/content.config.ts     glob loader over CONTENT_DIR/**/*.md</span></span>
+<span class="line"><span>src/lib/config.ts         CONTENT_DIR / SITE_BASE / SITE_URL resolution (.contentdir)</span></span>
+<span class="line"><span>src/lib/routes.js         routeForDoc(), withBase(), BASE constant</span></span>
+<span class="line"><span>src/lib/tree.ts           builds the sidebar tree from collection entries</span></span>
+<span class="line"><span>src/lib/assets.js         non-Markdown asset discovery for AssetGrid</span></span>
+<span class="line"><span>src/lib/rehype-md-links.mjs  rewrites .md links → site routes (anchors preserved)</span></span>
+<span class="line"><span>src/components/FileTree.astro   recursive &#x3C;details> explorer (HTML string builder)</span></span>
+<span class="line"><span>src/components/Header.astro     frosted bar over the note: pane toggles</span></span>
+<span class="line"><span>                                ([data-toggle]), "folder / Title", search</span></span>
+<span class="line"><span>src/components/SearchPalette.tsx cmdk dialog; lazy-loads Pagefind at runtime</span></span>
+<span class="line"><span>src/components/Toc.astro        outline pane with scroll-spy ([data-active])</span></span>
+<span class="line"><span>src/layouts/Base.astro          three-pane shell (files | note | outline),</span></span>
+<span class="line"><span>                                theme boot script, pane/sheet logic, copy</span></span>
+<span class="line"><span>                                buttons; every [data-search] button dispatches</span></span>
+<span class="line"><span>                                archive:open-search</span></span>
+<span class="line"><span>src/styles/global.css           tokens, prose styles, code-block CSS (see §5)</span></span>
+<span class="line"><span>install.sh                      scaffolder for new content repos</span></span>
+<span class="line"><span>template/workflow.yml           canonical CI workflow</span></span></code></pre>
+<hr>
+<h2 id="3-local-development-loop">3. Local development loop</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D"># one-time: engine sits next to content</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">git</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> https://github.com/SpreadSheets600/markdown-archive-engine</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> .engine</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> .engine</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &#x26;&#x26; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">printf</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'dir=..\nbase=/Operating-Systems-Programs\nurl=https://spreadsheets600.github.io\n'</span><span style="color:#D73A49;--shiki-dark:#F97583"> ></span><span style="color:#032F62;--shiki-dark:#9ECBFF"> .contentdir</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="color:#6A737D;--shiki-dark:#6A737D">            # astro build &#x26;&#x26; pagefind --site dist</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> preview</span><span style="color:#6A737D;--shiki-dark:#6A737D">          # or serve dist/ behind the base path</span></span></code></pre>
+<p><strong>Gotcha:</strong> <code>SITE_BASE</code> must be simulated when testing locally. Serving
+<code>dist/</code> at <code>/</code> while pages were built with <code>base=/repo</code> breaks asset URLs.
+Either symlink <code>dist</code> under the base path:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">mkdir</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -p</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> /tmp/www</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &#x26;&#x26; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">ln</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -s</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "</span><span style="color:#24292E;--shiki-dark:#E1E4E8">$PWD</span><span style="color:#032F62;--shiki-dark:#9ECBFF">/dist"</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> /tmp/www/Operating-Systems-Programs</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">python3</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -m</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> http.server</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 4326</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --directory</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> /tmp/www</span></span></code></pre>
+<p>or rebuild with <code>SITE_BASE= npx astro build</code> for root-relative serving.</p>
+<hr>
+<h2 id="4-known-pitfalls-each-of-these-caused-a-real-production-bug">4. Known pitfalls (each of these caused a real production bug)</h2>
+<h3 id="41-pagefind--14-has-no-default-export">4.1 Pagefind ≥ 1.4 has no default export</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// WRONG - undefined at runtime, Vite also wraps it in __vitePreload</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> pf</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">await</span><span style="color:#D73A49;--shiki-dark:#F97583"> import</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"/pagefind/pagefind.js"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)).default;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// RIGHT - named exports, native import</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> pf</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> import</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6A737D;--shiki-dark:#6A737D">/* @vite-ignore */</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> `${</span><span style="color:#005CC5;--shiki-dark:#79B8FF">BASE</span><span style="color:#032F62;--shiki-dark:#9ECBFF">}/pagefind/pagefind.js`</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> options</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pf.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">options</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({ basePath: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">BASE</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> });</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> res</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pf.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">search</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(query);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pf.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">options</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({ basePath: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">BASE</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }); </span><span style="color:#6A737D;--shiki-dark:#6A737D">// once, before first search()</span></span></code></pre>
+<p>Keep <code>@vite-ignore</code> on the dynamic import or the preload wrapper rewrites
+the URL and the module fails to load. Always deploy via <code>npm run build</code>
+so the <code>pagefind --site dist</code> step runs - a bare <code>astro build</code> produces a
+site where search reports “index unavailable”.</p>
+<h3 id="42-shiki-dual-theme-output-shape-light-theme-loses-highlighting">4.2 Shiki dual-theme output shape (light theme “loses” highlighting)</h3>
+<p>Astro emits light colors as <strong>inline <code>color:</code> styles</strong> plus only a
+<code>--shiki-dark</code> variable on each span, with classes
+<code>github-light github-dark</code>. Therefore:</p>
+<ul>
+<li>Light mode needs <strong>no CSS overrides</strong> - inline styles are correct.</li>
+<li>Dark mode switches via:
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">.doc-prose</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> .astro-code</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">background-color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">var</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">--secondary</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">!important</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; } </span><span style="color:#6A737D;--shiki-dark:#6A737D">/* both themes */</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">.dark</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> .doc-prose</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> .astro-code</span><span style="color:#22863A;--shiki-dark:#85E89D"> span</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  color</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">var</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">--shiki-dark</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">!important</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">  font-weight</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">var</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#E36209;--shiki-dark:#FFAB70">--shiki-dark-font-weight</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">inherit</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+</li>
+<li>Never write <code>color: var(--shiki-light)</code> overrides - that variable is
+not emitted, and <code>!important</code> on an empty var wipes all token colors.</li>
+</ul>
+<h3 id="43-tailwind-v4-translate-property-vs-inline-transform">4.3 Tailwind v4 <code>translate</code> property vs inline <code>transform</code></h3>
+<p>TW4’s <code>-translate-x-full</code> compiles to the standalone CSS <code>translate</code>
+property. Inline <code>el.style.transform = "translateX(0)"</code> does NOT override
+it - both apply and compose, so panels stay hidden. Drive drawer/dialog
+positioning through data attributes + CSS instead:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">[</span><span style="color:#6F42C1;--shiki-dark:#B392F0">data-drawer-panel</span><span style="color:#24292E;--shiki-dark:#E1E4E8">] { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">translate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">-100</span><span style="color:#D73A49;--shiki-dark:#F97583">%</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; </span><span style="color:#005CC5;--shiki-dark:#79B8FF">transition</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: translate </span><span style="color:#005CC5;--shiki-dark:#79B8FF">.25</span><span style="color:#D73A49;--shiki-dark:#F97583">s</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> ease</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">[</span><span style="color:#6F42C1;--shiki-dark:#B392F0">data-drawer-panel</span><span style="color:#24292E;--shiki-dark:#E1E4E8">][</span><span style="color:#6F42C1;--shiki-dark:#B392F0">data-open</span><span style="color:#24292E;--shiki-dark:#E1E4E8">] { </span><span style="color:#005CC5;--shiki-dark:#79B8FF">translate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; }</span></span></code></pre>
+<h3 id="44-the-readme-route">4.4 The readme route</h3>
+<p>The root README’s collection id is the bare string <code>"readme"</code> and must
+map to <code>/</code>. The regex needs to match with <em>or without</em> a leading slash:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="js"><code><span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">stem.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">replace</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">/</span><span style="color:#032F62;--shiki-dark:#DBEDFF">(</span><span style="color:#D73A49;--shiki-dark:#F97583">^|</span><span style="color:#22863A;--shiki-light-font-weight:bold;--shiki-dark:#85E89D;--shiki-dark-font-weight:bold">\/</span><span style="color:#032F62;--shiki-dark:#DBEDFF">)readme</span><span style="color:#D73A49;--shiki-dark:#F97583">$</span><span style="color:#032F62;--shiki-dark:#9ECBFF">/</span><span style="color:#D73A49;--shiki-dark:#F97583">i</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">""</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)   </span><span style="color:#6A737D;--shiki-dark:#6A737D">// ✓ handles "readme" and "notes/readme"</span></span></code></pre>
+<p>A regression here surfaces as a homepage link to <code>/repo/readme</code> → 404.</p>
+<h3 id="45-base-path-is-single-sourced">4.5 Base path is single-sourced</h3>
+<p><code>RESOLVED_BASE</code> in <code>astro.config.mjs</code> flows to Astro <code>base</code>, the
+rehype-md-links plugin, and client code (via injected constant). Never
+hardcode <code>/repo-name</code> anywhere else. All internal hrefs go through
+<code>withBase()</code>.</p>
+<h3 id="46-radix-dialog-portals-escape-astro-islands-scope">4.6 Radix Dialog portals escape Astro islands’ scope</h3>
+<p>SearchPalette renders into a portal at <code>&#x3C;body></code> end. Any global CSS it
+needs must live in <code>global.css</code> (or be carried by TW utilities), not in
+scoped component styles.</p>
+<h3 id="47-doc-ids-are-slugified-asset-paths-are-not---never-compare-raw">4.7 Doc ids are slugified, asset paths are not - never compare raw</h3>
+<p>The glob loader slugifies collection ids (<code>Assignment/Assignment 1/...</code>
+becomes <code>assignment/assignment-1/...</code>) while <code>listAssets()</code> returns
+on-disk casing. Comparing the two raw caused every mixed-case folder to
+appear twice in the sidebar AND made AssetGrid’s sibling match always
+fail (its trailing-slash mismatch hid that). Always compare folders and
+document dirs through <code>folderKey()</code> (<code>src/lib/tree.ts</code>); display the
+real-cased name from <code>listDirNames()</code> (<code>src/lib/assets.js</code>).</p>
+<h3 id="48-register-rehype-plugins-as-plugin-options">4.8 Register rehype plugins as <code>[plugin, options]</code></h3>
+<p><code>rehypePlugins: [rehypeMdLinks({ base })]</code> hands unified the <em>transformer</em>;
+unified calls it once as an attacher with no tree, it returns <code>undefined</code>,
+and no link is ever rewritten - silently. Use
+<code>[[rehypeMdLinks, { base }]]</code>. The rewriter’s routes must match the
+glob-loader ids, so it github-slugs each segment exactly as Astro does
+(<code>AGENTS.md</code> -> <code>/agents</code>).</p>
+<hr>
+<h2 id="5-conventions">5. Conventions</h2>
+<ul>
+<li><strong>Icons:</strong> Phosphor only (<code>@phosphor-icons/react</code> in <code>.tsx</code>;
+inline Phosphor regular-weight SVG paths - <code>viewBox="0 0 256 256"</code>,
+<code>fill="currentColor"</code> - in <code>.astro</code> templates). No emoji-as-icons, no
+other icon sets (lucide was removed).</li>
+<li><strong>Look:</strong> modeled on vault-to-site’s reader (macOS-like): system font
+stack, <code>#f5f5f7</code> sidebars, system-blue accent, 272px panes, 52px frosted
+header, 720px note column.</li>
+<li><strong>Color:</strong> shadcn/ui token names only (<code>background</code>, <code>foreground</code>,
+<code>muted</code>, <code>border</code>, <code>sidebar</code>, …), valued in <code>global.css</code>. No bespoke
+palette colors in components.</li>
+<li><strong>Layering:</strong> <code>global.css</code> component rules (<code>.doc-prose</code>, <code>.tree-row</code>, …)
+are unlayered and beat Tailwind utilities. Keep non-prose UI (asset
+cards, prev/next) outside <code>article.doc-prose</code>.</li>
+<li><strong>Code blocks:</strong> <code>white-space: pre</code> (never wrap), ligatures off,
+copy button shown on pane hover via CSS, right padding reserved so the
+button never covers text.</li>
+<li><strong>Diagrams:</strong> <code>```mermaid</code> blocks stay Shiki panes in the HTML;
+a script in <code>Base.astro</code> swaps them for SVG, importing <code>mermaid</code> lazily
+(only pages with a diagram load it) and re-rendering on theme change. A
+diagram that fails to parse keeps showing its source.</li>
+<li><strong>Search UI:</strong> borderless input row, result rows show title → clamped
+excerpt with <code>&#x3C;mark></code> highlights → mono path line.</li>
+<li><strong>Content repos:</strong> docs live in their README/MIGRATING.md; keep them in
+sync when engine behavior changes (e.g., we removed the <code>$</code> prompt -
+update the docs the same release).</li>
+</ul>
+<hr>
+<h2 id="6-verification-checklist-run-before-every-push">6. Verification checklist (run before every push)</h2>
+<p>Build must pass with zero errors and index the full corpus:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> .engine</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &#x26;&#x26; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">rm</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -rf</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dist</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> .astro</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">SITE_BASE</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">/Operating-Systems-Programs</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> npx</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> astro</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="color:#6A737D;--shiki-dark:#6A737D">   # or your repo's base</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npx</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> pagefind</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --site</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dist</span><span style="color:#6A737D;--shiki-dark:#6A737D">      # expect "Indexed N pages", N = doc count</span></span></code></pre>
+<p>Then drive a real browser (Playwright/Puppeteer). Minimum assertions:</p>
+<ol>
+<li>Homepage loads; no console errors; no failed requests.</li>
+<li>Sidebar link to README navigates to <code>/</code> (not <code>/readme</code>).</li>
+<li>Click header search button → dialog opens.</li>
+<li>Type a known term → results render (wait ≥ 2–3 s for the wasm index).</li>
+<li>Press Enter on a result → lands on that document (HTTP 200).</li>
+<li>Ctrl/Cmd+K opens the palette.</li>
+<li>Desktop: both pane toggles collapse/expand and persist across reloads.</li>
+<li>Mobile viewport (&#x3C; 1024 px): the files toggle opens a sheet that
+visibly slides in (<code>x == 0</code>) above the scrim; its search button opens
+the palette; the outline sheet opens from the right.</li>
+<li>Both themes: open any code block, confirm multiple distinct computed
+token colors (e.g. <code>getComputedStyle(span).color</code>) in light AND dark.</li>
+<li>Multi-line fenced blocks render one line per visual row, no wrapping.</li>
+</ol>
+<p>Suggested harness: headless Chromium + <code>localStorage['archive-theme']</code>
+for theme forcing. Keep the script next to you while iterating; rerun
+after every change.</p>
+<hr>
+<h2 id="7-migration-recipes">7. Migration recipes</h2>
+<h3 id="71-migrate-an-existing-markdown-repo-to-the-engine">7.1 Migrate an existing Markdown repo to the engine</h3>
+<ol>
+<li>Ensure <code>main</code> contains only content (move tooling elsewhere or delete;
+add <code>.gitignore</code> for <code>.engine/</code>, <code>dist/</code>, <code>.astro/</code>).</li>
+<li>Copy <code>template/workflow.yml</code> → <code>.github/workflows/docs.yml</code>.</li>
+<li>Root <code>README.md</code> becomes the homepage - give it one <code>#</code> heading and
+curate links/index tables there.</li>
+<li>Push <code>main</code>; enable Pages from <code>gh-pages</code>. Done - links rewrite
+automatically, assets get preview cards, search indexes everything.</li>
+</ol>
+<h3 id="72-upgrade-a-content-repo-to-a-new-engine-version">7.2 Upgrade a content repo to a new engine version</h3>
+<ol>
+<li>Read this file’s §4 against the new tag; check <code>git log vX..vY</code> for
+behavior changes.</li>
+<li>Update the pinned <code>ref:</code> in the content repo’s workflow (or leave
+floating on <code>main</code> during development).</li>
+<li>Re-run the CI workflow manually (<code>workflow_dispatch</code>) and verify with
+§6’s checklist against the live URL before moving on.</li>
+</ol>
+<h3 id="73-release-a-new-engine-version-maintainersagents">7.3 Release a new engine version (maintainers/agents)</h3>
+<ol>
+<li>Make fixes in small, logical commits (“batch pushes”).</li>
+<li>Bump/verify docs: this file, <code>README.md</code>, and any affected content-repo
+docs.</li>
+<li>Tag: <code>git tag vX.Y.Z &#x26;&#x26; git push origin main vX.Y.Z</code>.</li>
+<li>Trigger dependent content repos’ workflows and verify live.</li>
+</ol>
+<hr>
+<h2 id="8-debugging-discipline">8. Debugging discipline</h2>
+<p>When production misbehaves:</p>
+<ol>
+<li><strong>Reproduce locally first</strong> - same build command, same base path
+simulation (§3). Most “deploy bugs” are base-path mismatches.</li>
+<li><strong>Inspect emitted HTML</strong>, not just rendered pixels: <code>grep</code> the built
+files for hrefs/classes/style attributes. Several bugs (§4.2, §4.4)
+are invisible in screenshots but obvious in markup.</li>
+<li><strong>Check computed styles</strong> in the browser for CSS-variable failures -
+an invalid <code>var()</code> silently falls back to inheritance.</li>
+<li>One hypothesis per fix; verify with the §6 checklist after each.</li>
+</ol> </article> <section class="mt-16 border-t border-border pt-8"><h2 class="mb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+Files in this folder
+</h2><p class="mb-5 text-sm text-muted-foreground">
+Attachments that ship next to this document.
+</p><ul class="asset-grid grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"><li><a href="/Markdown-Archive-Engine/LICENSE" class="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"><span class="flex aspect-video items-center justify-center border-b border-border bg-secondary/50"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"></path></svg></span><span class="min-w-0 px-3 py-2.5"><span class="block truncate font-mono text-xs font-medium group-hover:text-primary">LICENSE</span><span class="mt-0.5 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">file · 1.0 KB</span></span></a></li></ul></section>  </main> </div> </div> <aside id="pane-right" class="pane scroll-thin overflow-y-auto border-s border-sidebar-border px-2.5 pb-6"> <nav aria-label="Outline"> <p class="flex h-13 items-end px-2.5 pb-2 text-[11px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">Outline</p> <ul> <li> <a href="#1-system-architecture" data-toc-link="1-system-architecture" class="toc-link"> 1. System architecture </a> </li><li> <a href="#2-engine-repo-map" data-toc-link="2-engine-repo-map" class="toc-link"> 2. Engine repo map </a> </li><li> <a href="#3-local-development-loop" data-toc-link="3-local-development-loop" class="toc-link"> 3. Local development loop </a> </li><li> <a href="#4-known-pitfalls-each-of-these-caused-a-real-production-bug" data-toc-link="4-known-pitfalls-each-of-these-caused-a-real-production-bug" class="toc-link"> 4. Known pitfalls (each of these caused a real production bug) </a> </li><li class="tree-children"> <a href="#41-pagefind--14-has-no-default-export" data-toc-link="41-pagefind--14-has-no-default-export" class="toc-link"> 4.1 Pagefind ≥ 1.4 has no default export </a> </li><li class="tree-children"> <a href="#42-shiki-dual-theme-output-shape-light-theme-loses-highlighting" data-toc-link="42-shiki-dual-theme-output-shape-light-theme-loses-highlighting" class="toc-link"> 4.2 Shiki dual-theme output shape (light theme “loses” highlighting) </a> </li><li class="tree-children"> <a href="#43-tailwind-v4-translate-property-vs-inline-transform" data-toc-link="43-tailwind-v4-translate-property-vs-inline-transform" class="toc-link"> 4.3 Tailwind v4 translate property vs inline transform </a> </li><li class="tree-children"> <a href="#44-the-readme-route" data-toc-link="44-the-readme-route" class="toc-link"> 4.4 The readme route </a> </li><li class="tree-children"> <a href="#45-base-path-is-single-sourced" data-toc-link="45-base-path-is-single-sourced" class="toc-link"> 4.5 Base path is single-sourced </a> </li><li class="tree-children"> <a href="#46-radix-dialog-portals-escape-astro-islands-scope" data-toc-link="46-radix-dialog-portals-escape-astro-islands-scope" class="toc-link"> 4.6 Radix Dialog portals escape Astro islands’ scope </a> </li><li class="tree-children"> <a href="#47-doc-ids-are-slugified-asset-paths-are-not---never-compare-raw" data-toc-link="47-doc-ids-are-slugified-asset-paths-are-not---never-compare-raw" class="toc-link"> 4.7 Doc ids are slugified, asset paths are not - never compare raw </a> </li><li class="tree-children"> <a href="#48-register-rehype-plugins-as-plugin-options" data-toc-link="48-register-rehype-plugins-as-plugin-options" class="toc-link"> 4.8 Register rehype plugins as [plugin, options] </a> </li><li> <a href="#5-conventions" data-toc-link="5-conventions" class="toc-link"> 5. Conventions </a> </li><li> <a href="#6-verification-checklist-run-before-every-push" data-toc-link="6-verification-checklist-run-before-every-push" class="toc-link"> 6. Verification checklist (run before every push) </a> </li><li> <a href="#7-migration-recipes" data-toc-link="7-migration-recipes" class="toc-link"> 7. Migration recipes </a> </li><li class="tree-children"> <a href="#71-migrate-an-existing-markdown-repo-to-the-engine" data-toc-link="71-migrate-an-existing-markdown-repo-to-the-engine" class="toc-link"> 7.1 Migrate an existing Markdown repo to the engine </a> </li><li class="tree-children"> <a href="#72-upgrade-a-content-repo-to-a-new-engine-version" data-toc-link="72-upgrade-a-content-repo-to-a-new-engine-version" class="toc-link"> 7.2 Upgrade a content repo to a new engine version </a> </li><li class="tree-children"> <a href="#73-release-a-new-engine-version-maintainersagents" data-toc-link="73-release-a-new-engine-version-maintainersagents" class="toc-link"> 7.3 Release a new engine version (maintainers/agents) </a> </li><li> <a href="#8-debugging-discipline" data-toc-link="8-debugging-discipline" class="toc-link"> 8. Debugging discipline </a> </li> </ul> </nav> <script type="module">const o=document.querySelectorAll("[data-toc-link]"),r=new Map([...o].map(e=>[e.dataset.tocLink,e])),c=e=>{o.forEach(t=>t.removeAttribute("data-active")),r.get(e)?.setAttribute("data-active","")},n=new IntersectionObserver(e=>{for(const t of e)t.isIntersecting&&c(t.target.id)},{rootMargin:"-15% 0px -70% 0px"});document.querySelectorAll(".doc-prose :where(h2, h3)[id]").forEach(e=>n.observe(e));</script> </aside> <!-- Inside the fixed shell: it is its own stacking context, so the
+           scrim must share it to sit between the note and the sheets. --> <div id="scrim" class="pointer-events-none fixed inset-0 z-40 bg-black/25 opacity-0 transition-opacity duration-200 lg:hidden"></div> </div> <script>(()=>{var l=(n,t)=>{let i=async()=>{await(await n())()},e=typeof t.value=="object"?t.value:void 0,s={timeout:e==null?void 0:e.timeout};"requestIdleCallback"in window?window.requestIdleCallback(i,s):setTimeout(i,s.timeout||200)};(self.Astro||(self.Astro={})).idle=l;window.dispatchEvent(new Event("astro:idle"));})();</script><astro-island uid="110DUp" prefix="r4" component-url="/Markdown-Archive-Engine/_astro/SearchPalette.DYGhZFjg.js" component-export="default" renderer-url="/Markdown-Archive-Engine/_astro/client.Bi4Duzzb.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;SearchPalette&quot;,&quot;value&quot;:true}"></astro-island> <script type="module" src="/Markdown-Archive-Engine/_astro/Base.astro_astro_type_script_index_0_lang.8t9esKCt.js"></script> <script>
+      (() => {
+        const root = document.documentElement;
+        const scrim = document.getElementById("scrim");
+        const desktop = matchMedia("(min-width: 1024px)");
+        const panes = {
+          left: document.getElementById("pane-left"),
+          right: document.getElementById("pane-right"),
+        };
+
+        /* Mobile sheets: one open at a time, slide driven by [data-open] in CSS. */
+        const closeSheets = () => {
+          Object.values(panes).forEach((p) => p?.removeAttribute("data-open"));
+          scrim.removeAttribute("data-open");
+        };
+        const toggle = (side) => {
+          const pane = panes[side];
+          if (!pane) return;
+          if (desktop.matches) {
+            const closed = root.classList.toggle(`${side}-closed`);
+            localStorage.setItem(`archive-${side}`, closed ? "closed" : "open");
+            return;
+          }
+          const opening = !pane.hasAttribute("data-open");
+          closeSheets();
+          if (!opening) return;
+          pane.setAttribute("data-open", "");
+          scrim.setAttribute("data-open", "");
+        };
+
+        document.querySelectorAll("[data-toggle]").forEach((btn) =>
+          btn.addEventListener("click", () => toggle(btn.dataset.toggle)),
+        );
+        scrim.addEventListener("click", closeSheets);
+        desktop.addEventListener("change", closeSheets);
+        Object.values(panes).forEach((p) =>
+          p?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeSheets)),
+        );
+        window.addEventListener("keydown", (e) => e.key === "Escape" && closeSheets());
+
+        /* Search buttons dispatch to the React island */
+        document.querySelectorAll("[data-search]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            closeSheets();
+            window.dispatchEvent(new CustomEvent("archive:open-search"));
+          }),
+        );
+
+        /* Copy buttons on code panes */
+        document.querySelectorAll(".doc-prose .astro-code").forEach((block) => {
+          const btn = document.createElement("button");
+          btn.className = "code-copy";
+          btn.textContent = "Copy";
+          block.appendChild(btn);
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(
+                block.querySelector("code")?.innerText ?? "",
+              );
+              btn.textContent = "Copied";
+              setTimeout(() => (btn.textContent = "Copy"), 1400);
+            } catch {}
+          });
+        });
+      })();
+    </script> </body> </html>
