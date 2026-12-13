@@ -48,7 +48,7 @@ export async function buildTree() {
     const parts = doc.id.split("/");
     const name = parts.pop();
     nodeAt(parts).docs.push({
-      name: realNames.get(doc.id.toLowerCase()) ?? name,
+      name: realNames.get(doc.id) ?? name,
       doc,
     });
   }

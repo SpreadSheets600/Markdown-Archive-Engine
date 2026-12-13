@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import fsSync from "node:fs";
 import path from "node:path";
+import { slug as githubSlug } from "github-slugger";
 import { getContentDir, TOOLING_DIRS, TOOLING_FILES } from "@/lib/content-dir.mjs";
 import { folderKey } from "@/lib/tree";
 
@@ -77,12 +78,13 @@ export async function listMarkdownNames() {
       if (entry.isDirectory()) {
         if (!TOOLING_DIRS.has(entry.name)) await walk(path.join(dir, entry.name), rel);
       } else if (/\.md$/i.test(entry.name) && !TOOLING_FILES.has(entry.name)) {
+        // Same key Astro's generateId (content.config.ts) gives the document.
         const id = rel
           .replace(/\.(md|markdown)$/i, "")
-          .toLowerCase();
-        // Ids match on the slugified stem; store by folder + stem.
-        const key = id.split("/").pop();
-        map.set(`${rel.includes("/") ? rel.replace(/[^/]+$/, "").toLowerCase() : ""}${key}`, entry.name);
+          .split("/")
+          .map((segment) => githubSlug(segment))
+          .join("/");
+        map.set(id, entry.name);
       }
     }
     return map;
