@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import fsSync from "node:fs";
 import path from "node:path";
 import { getContentDir, TOOLING_DIRS, TOOLING_FILES } from "@/lib/content-dir.mjs";
 import { folderKey } from "@/lib/tree";
@@ -17,7 +18,11 @@ export async function listAssets() {
       const abs = path.join(dir, entry.name);
       if (entry.isDirectory()) {
         if (!TOOLING_DIRS.has(entry.name)) await walk(abs, rel, acc);
-      } else if (!TOOLING_FILES.has(entry.name) && !/\.md$/i.test(entry.name)) {
+      } else if (
+        !TOOLING_FILES.has(entry.name) &&
+        !/\.md$/i.test(entry.name) &&
+        !(/\.xml$/i.test(entry.name) && fsSync.existsSync(abs.replace(/\.xml$/i, ".md")))
+      ) {
         const stat = await fs.stat(abs);
         acc.push({
           path: rel,

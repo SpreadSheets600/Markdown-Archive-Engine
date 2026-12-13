@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import fs from "node:fs/promises";
+import fsSync from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getContentDir, getSiteBase, getSiteUrl, TOOLING_DIRS, TOOLING_FILES } from "./src/lib/content-dir.mjs";
@@ -20,6 +21,9 @@ const RESOLVED_BASE =
  * asset: it is copied verbatim into the build output so relative
  * links inside documents (images, PDFs, datasets, ...) keep working.
  */
+/** A Quiet .xml document is published as its generated .md, not as a file. */
+const isQuietXml = (abs) => /\.xml$/i.test(abs) && fsSync.existsSync(abs.replace(/\.xml$/i, ".md"));
+
 async function walkAssets(dir, relative = "", acc = []) {
   let entries;
   try {
@@ -28,12 +32,13 @@ async function walkAssets(dir, relative = "", acc = []) {
     return acc;
   }
   for (const entry of entries) {
-    if (entry.name.startsWith(".")) continue;
+    // .assets holds the pictures Quiet documents embed.
+    if (entry.name.startsWith(".") && entry.name !== ".assets") continue;
     const rel = path.posix.join(relative, entry.name);
     const abs = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (!TOOLING_DIRS.has(entry.name)) await walkAssets(abs, rel, acc);
-    } else if (!TOOLING_FILES.has(entry.name) && !/\.md$/i.test(entry.name)) {
+    } else if (!TOOLING_FILES.has(entry.name) && !/\.md$/i.test(entry.name) && !isQuietXml(abs)) {
       acc.push({ relative: rel, absolute: abs });
     }
   }

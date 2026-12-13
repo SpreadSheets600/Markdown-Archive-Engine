@@ -57,6 +57,7 @@ Pin the workflow's `ref:` to a release tag to freeze the engine version.
 | `notes/README.md` | `/notes` |
 | `[see](notes/sorting.md#complexity)` | A working site link |
 | `![](diagram.png)`, `lab.pdf`, `main.c` | Published as-is, listed under the note |
+| `notes/ideas.xml` (a [Quiet](https://quiet.md) document) | Rendered to Markdown at build time, so it is `/notes/ideas` too |
 
 ## Local preview
 
