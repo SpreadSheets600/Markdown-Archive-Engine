@@ -3,7 +3,7 @@ import Base from "@/layouts/Base.astro";
 import AssetGrid from "@/components/AssetGrid.astro";
 import { getCollection, render } from "astro:content";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
-import { listAssets } from "@/lib/assets";
+import { listAssets, listMarkdownNames } from "@/lib/assets";
 import { labelForId, routeForDoc } from "@/lib/routes";
 
 export async function getStaticPaths() {
@@ -24,7 +24,8 @@ const dir = crumbs.length > 1 ? crumbs.slice(0, -1).join("/") : ".";
 const title =
   doc.data.title ??
   headings.find((h) => h.depth === 1)?.text ??
-  crumbs.at(-1).replace(/\.md$/i, "");
+  (await listMarkdownNames()).get(doc.id)?.replace(/\.md$/i, "") ??
+  crumbs.at(-1);
 ---
 
 <Base title={title} description={doc.data.description} currentId={doc.id} headings={headings}>
