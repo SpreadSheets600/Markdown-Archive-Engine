@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { slug as githubSlug } from "github-slugger";
 import { getContentDir, getSiteBase } from "./content-dir.mjs";
@@ -38,7 +39,34 @@ function normalize(p) {
   return parts.join("/");
 }
 
+/**
+ * Quiet links local files as file:///C:/Users/me/Notes/a/b.pdf. On the site
+ * that is the longest tail of the path that exists in the content directory;
+ * a folder resolves to its README or Index note. Returns null when there is
+ * no page to link to.
+ */
+function localTarget(href) {
+  const root = getContentDir();
+  const parts = decodeURI(href.slice("file:///".length)).split("/");
+  for (let i = 0; i < parts.length; i++) {
+    const tail = parts.slice(i).join("/");
+    const abs = path.join(root, tail);
+    if (!fs.existsSync(abs)) continue;
+    if (!fs.statSync(abs).isDirectory()) return tail.replace(/\.xml$/i, ".md");
+    const home = fs.readdirSync(abs).find((name) => /^(readme|index)\.(md|xml)$/i.test(name));
+    return home ? `${tail}/${home}`.replace(/\.xml$/i, ".md") : null;
+  }
+  return null;
+}
+
 function rewriteHref(href, docId) {
+  if (/^file:\/\/\//i.test(href)) {
+    const local = localTarget(href);
+    if (!local) return null;
+    const base = getSiteBase();
+    const prefix = !base || base === "/" ? "" : base;
+    return /\.md$/i.test(local) ? `${prefix}${routeForDoc(local)}` : `${prefix}/${local}`;
+  }
   const [, linkPath = "", suffix = ""] = href.match(/^([^?#]*)([\s\S]*)$/) ?? [];
   if (!linkPath || /^(?:[a-z][a-z\d+.-]*:|\/\/|\/|#)/i.test(linkPath)) {
     // Site-absolute links still need the Pages sub-path.
@@ -82,10 +110,16 @@ export function rehypeMdLinks({ base: configuredBase } = {}) {
       const url = node.type === "element" ? node.properties?.href : null;
       const src =
         node.type === "element" ? node.properties?.src : null;
-      if (typeof url === "string")
-        node.properties.href = rewriteHref(url, docId);
+      if (typeof url === "string") {
+        const href = rewriteHref(url, docId);
+        // A local link with no page on the site is shown as plain text.
+        if (href === null) {
+          node.tagName = "span";
+          delete node.properties.href;
+        } else node.properties.href = href;
+      }
       if (typeof src === "string")
-        node.properties.src = rewriteHref(src, docId);
+        node.properties.src = rewriteHref(src, docId) ?? src;
       // Videos referenced through <source> inside markdown html
       if (node.type === "element" && typeof node.properties?.srcset === "string")
         node.properties.srcset = rewriteHref(node.properties.srcset, docId);
