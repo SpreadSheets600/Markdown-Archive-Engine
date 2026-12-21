@@ -1,3 +1,4 @@
+import screenImage from "./screen.webp";
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import { FileStack as Logo, ArrowUpRight } from "lucide-react";
@@ -99,6 +100,24 @@ ${note}`}</pre>
               )}
             </article>
           </div>
+        </section>
+        <section className="capture">
+          <h2>A published lab notebook</h2>
+          <figure>
+            <div>
+              <a target="_blank" rel="noopener" href={screenImage}>
+                <img
+                  loading="lazy"
+                  src={screenImage}
+                  alt="OS Lab Archive reader with a CentOS installation guide, file tree and outline"
+                />
+              </a>
+            </div>
+            <figcaption>
+              An operating systems lab guide built from Markdown. Open the image
+              for full size.
+            </figcaption>
+          </figure>
         </section>
         <section className="split">
           <h2>Write where you already work.</h2>
