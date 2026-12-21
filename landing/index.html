@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown Archive Engine: turn a folder of Markdown into a reading site</title>
+<meta name="description" content="Push a folder of Markdown to GitHub and get a quiet, fast reading site with search, code highlighting and diagrams. Nothing to configure.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbfbfa;--ink:#1d1d1f;--dim:#6e6e73;--side:#f5f5f7;--line:#e5e5e8;--gold:#f0b429;--blue:#007aff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:15px}
+nav b{display:flex;align-items:center;gap:9px;font-size:16px}
+nav img{width:24px;height:24px}
+nav a{text-decoration:none;margin-left:22px;color:var(--dim)}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(2.5rem,6.4vw,4.8rem);line-height:1.02;letter-spacing:-.04em;margin:52px 0 20px;max-width:15ch}
+h1 span{background:linear-gradient(transparent 64%,var(--gold) 64%)}
+.lede{font-size:1.25rem;color:var(--dim);max-width:42ch;margin:0 0 30px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px}
+.btn:hover{background:#000}
+.btn.alt{background:none;color:var(--ink);border:1.5px solid #c9c9ce;margin-left:8px}
+.btn.alt:hover{border-color:var(--ink)}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* the reader mock */
+.reader{margin-top:56px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -30px rgba(0,0,0,.25);display:grid;grid-template-columns:210px 1fr 180px;min-height:420px;font-size:14px}
+.reader aside{background:var(--side);padding:18px 14px}
+.reader aside.l{border-right:1px solid var(--line)}
+.reader aside.r{border-left:1px solid var(--line)}
+.reader h6{margin:0 0 10px;font-size:11.5px;color:var(--dim);font-weight:600}
+.tree{list-style:none;margin:0;padding:0}
+.tree li{padding:4px 8px;border-radius:6px;color:#3a3a3f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree .d{font-weight:600;margin-top:6px}
+.tree .k{padding-left:20px}
+.tree .on{background:#e6e6ea;font-weight:600}
+.reader main{padding:26px 32px}
+.reader main h4{margin:0 0 4px;font-size:1.7rem;letter-spacing:-.02em}
+.reader main small{color:var(--dim)}
+.reader main p{margin:14px 0}
+pre{background:#f5f5f7;border-radius:9px;padding:14px;font:13px/1.55 ui-monospace,Consolas,monospace;overflow:auto;margin:14px 0}
+.k1{color:#af3a9d}.k2{color:#1c6bd6}.k3{color:#6e6e73}
+.toc{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.toc li{padding:3px 0 3px 12px;color:var(--dim)}
+.toc .on{color:var(--ink);font-weight:600;border-left:2px solid var(--blue);margin-left:-2px}
+.cap{font-size:13.5px;color:var(--dim);margin:12px 0 0;text-align:center}
+section{padding:104px 0 0}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 14px;max-width:20ch}
+.sub{color:var(--dim);max-width:54ch;margin:0 0 40px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.steps div{padding:22px;border-right:1px solid var(--line)}
+.steps div:last-child{border:0;background:#fffaf0}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--dim);font-size:15px}
+.feat{columns:2;column-gap:64px}
+.feat div{break-inside:avoid;padding:0 0 26px}
+.feat h3{margin:0 0 4px;font-size:1.1rem}
+.feat p{margin:0;color:var(--dim)}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--dim);font-weight:600}
+code{background:#efeff2;padding:1px 6px;border-radius:5px;font:.86em ui-monospace,Consolas,monospace}
+.cmd{background:#1d1d1f;color:#f2f2f4;border-radius:12px;padding:20px 22px;font:14.5px/1.7 ui-monospace,Consolas,monospace;overflow:auto}
+.cmd i{color:#8e8e93;font-style:normal}
+.used{display:flex;flex-wrap:wrap;gap:10px}
+.used a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:500}
+.used a:hover{border-color:var(--ink)}
+.end{margin:110px 0 0;background:#1d1d1f;color:#f2f2f4;border-radius:20px;padding:64px 32px;text-align:center}
+.end h2{color:#fff;margin-inline:auto}
+.end p{margin:0 auto 26px;color:#aeaeb2;max-width:44ch}
+.end .btn{background:var(--gold);color:#201503}
+footer{padding:32px 0 52px;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.reader{grid-template-columns:1fr}.reader aside{display:none}.reader main{padding:22px}.steps{grid-template-columns:1fr 1fr}.steps div{border-bottom:1px solid var(--line)}.feat{columns:1}.btn.alt{margin:12px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b><img src="favicon.svg" alt="">Markdown Archive Engine</b><div><a href="#how">How it works</a><a href="#write">Writing</a><a href="#start">Start</a><a href="https://github.com/SpreadSheets600/Markdown-Archive-Engine">GitHub</a></div></nav>
+
+<header>
+  <h1>Your Markdown folder, as a <span>reading site.</span></h1>
+  <p class="lede">Push notes to GitHub and get a quiet, fast site with search, highlighted code and diagrams. There is nothing to configure.</p>
+  <a class="btn" href="#start">Start an archive</a><a class="btn alt" href="https://github.com/SpreadSheets600/Markdown-Archive-Engine">View source</a>
+
+  <div class="reader" role="img" aria-label="Illustration of the reader: file tree on the left, a note in the middle, its outline on the right">
+    <aside class="l"><h6>Files</h6>
+      <ul class="tree"><li class="d">notes</li><li class="k">README.md</li><li class="k on">sorting.md</li><li class="k">graphs.md</li><li class="d">labs</li><li class="k">lab-1.pdf</li><li class="k">main.c</li><li class="d">diagrams</li></ul>
+    </aside>
+    <main><h4>Sorting</h4><small>notes / sorting</small>
+      <p>Merge sort splits the list, sorts each half, and merges them back. See <a href="#">complexity</a> for the cost.</p>
+<pre><span class="k3">// main.c</span>
+<span class="k1">void</span> <span class="k2">merge_sort</span>(<span class="k1">int</span> *a, <span class="k1">int</span> n) {
+    <span class="k1">if</span> (n &lt; 2) <span class="k1">return</span>;
+    ...
+}</pre>
+    </main>
+    <aside class="r"><h6>On this page</h6><ul class="toc"><li class="on">Sorting</li><li>Merge sort</li><li>Complexity</li><li>Exercises</li></ul></aside>
+  </div>
+  <p class="cap">An illustration of the three-pane reader, not a screenshot.</p>
+</header>
+
+<section id="how">
+  <h2>Content in one repo, engine in another.</h2>
+  <p class="sub">Your notes repository holds only Markdown and files. Each push rebuilds its site, and the engine is checked out fresh by CI, so every site picks up engine updates on its next build.</p>
+  <div class="steps">
+    <div><b>You push</b><span>Markdown, code and PDFs to <code>main</code>.</span></div>
+    <div><b>CI builds</b><span>GitHub Actions checks out the engine and runs Astro.</span></div>
+    <div><b>Search indexes</b><span>Pagefind builds a full-text index of every page.</span></div>
+    <div><b>Pages serves</b><span>The result lands on <code>gh-pages</code> at <code>you.github.io/repo</code>.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>A reader that stays out of the way.</h2>
+  <p class="sub">Files on the left, the note in the middle, its outline on the right. Light and dark.</p>
+  <div class="feat">
+    <div><h3>Three-pane layout</h3><p>A collapsible file explorer and outline, a frosted header, and sheets on mobile.</p></div>
+    <div><h3>Search</h3><p>Full-text search with Pagefind, opened with <code>Ctrl K</code> or <code>⌘K</code>.</p></div>
+    <div><h3>Code</h3><p>Shiki highlighting in both themes, copy buttons, and no line wrapping.</p></div>
+    <div><h3>Diagrams</h3><p>Fenced <code>mermaid</code> blocks render as diagrams, in light and dark.</p></div>
+    <div><h3>Links just work</h3><p>Relative <code>.md</code> links, anchors included, become site routes.</p></div>
+    <div><h3>Files too</h3><p>Images, PDFs and source files are published and listed beside their note.</p></div>
+  </div>
+</section>
+
+<section id="write">
+  <h2>Write files, get routes.</h2>
+  <p class="sub">The root <code>README.md</code> is the homepage, and its <code>#</code> heading names the site.</p>
+  <table>
+    <tr><th>You write</th><th>You get</th></tr>
+    <tr><td><code>README.md</code> at the root</td><td>The homepage</td></tr>
+    <tr><td><code>notes/sorting.md</code></td><td><code>/notes/sorting</code></td></tr>
+    <tr><td><code>notes/README.md</code></td><td><code>/notes</code></td></tr>
+    <tr><td><code>[see](notes/sorting.md#complexity)</code></td><td>A working link to that heading</td></tr>
+    <tr><td><code>diagram.png</code>, <code>lab.pdf</code>, <code>main.c</code></td><td>Published as-is and listed under the note</td></tr>
+  </table>
+</section>
+
+<section id="start">
+  <h2>Up in two minutes.</h2>
+  <p class="sub">Scaffold a new archive, or adopt a repo you already have.</p>
+  <div class="cmd"><i># new archive</i><br>curl -fsSL https://raw.githubusercontent.com/SpreadSheets600/markdown-archive-engine/main/install.sh \<br>&nbsp;&nbsp;| bash -s -- my-archive</div>
+  <p class="sub" style="margin-top:22px">For an existing Markdown repo, copy <code>template/workflow.yml</code> to <code>.github/workflows/docs.yml</code>, push to <code>main</code>, then choose the <code>gh-pages</code> branch in <b>Settings → Pages</b>. Pin the workflow's <code>ref:</code> to a release tag to freeze the engine version.</p>
+</section>
+
+<section>
+  <h2>Already running on it.</h2>
+  <p class="sub">Course notes and programs from the same author.</p>
+  <div class="used">
+    <a href="https://spreadsheets600.github.io/Operating-Systems-Programs/">Operating Systems</a>
+    <a href="https://spreadsheets600.github.io/C-DSA-Programs/">C and DSA</a>
+    <a href="https://spreadsheets600.github.io/Python-Programs/">Python</a>
+    <a href="https://spreadsheets600.github.io/Java-Programs/">Java</a>
+    <a href="https://spreadsheets600.github.io/Software-Enginerring-Programs/">Software Engineering</a>
+  </div>
+</section>
+
+<div class="end">
+  <h2>Keep writing. It publishes itself.</h2>
+  <p>MIT licensed. The engine is a normal Astro project, so you can read every line.</p>
+  <a class="btn" href="https://github.com/SpreadSheets600/Markdown-Archive-Engine">Get it on GitHub</a>
+</div>
+<footer><span>Markdown Archive Engine by SpreadSheets600</span><span>MIT license</span></footer>
+</div>
+</body>
+</html>
