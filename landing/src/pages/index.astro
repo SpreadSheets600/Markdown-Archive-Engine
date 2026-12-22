@@ -1,0 +1,320 @@
+---
+import { Image } from "astro:assets";
+import { Copy, FileCode, FileText, Folder, Globe, Hammer, Moon, Search, Sun, Workflow } from "@lucide/astro";
+import Base from "../components/Base.astro";
+import GitHub from "../components/GitHub.astro";
+import java from "../assets/site-java.png";
+import os from "../assets/site-os.png";
+import python from "../assets/site-python.png";
+
+const repo = "https://github.com/SpreadSheets600/Markdown-Archive-Engine";
+const workflow = `${repo}/blob/main/template/workflow.yml`;
+const install =
+  "curl -fsSL https://raw.githubusercontent.com/SpreadSheets600/markdown-archive-engine/main/install.sh | bash -s -- my-archive";
+const sites = "https://spreadsheets600.github.io";
+
+const readme = `# Algorithms notebook
+
+Short notes from class, one idea per page.
+
+## Start here
+
+- [Sorting](sorting.md)
+- [Graphs](graphs.md)
+
+## How to use this
+
+Read a page, then close it and explain it out loud.`;
+const sorting = `# Insertion sort
+
+Take one card at a time and slide it into place.
+
+## The code
+
+\`\`\`python
+def insertion_sort(cards):
+    for i in range(1, len(cards)):
+        while i and cards[i - 1] > cards[i]:
+            cards[i - 1], cards[i] = cards[i], cards[i - 1]
+            i -= 1
+\`\`\`
+
+## When to use it
+
+Small lists, or lists that are nearly sorted.`;
+const graphs = `# Breadth-first search
+
+Visit the closest neighbours first, then theirs.
+
+## The order
+
+\`\`\`mermaid
+flowchart LR
+  Start --> A
+  Start --> B
+  A --> Goal
+  B --> Goal
+\`\`\`
+
+## Good for
+
+Shortest paths when every step costs the same.`;
+---
+
+<Base
+  title="Markdown Archive Engine: a folder of Markdown, published"
+  description="Turn any folder of Markdown into a fast, searchable reading site on GitHub Pages. Push your notes and the site rebuilds itself."
+  icon="/icon.svg"
+  themeColor="#e2eeea"
+>
+  <header class="nav" slot="header">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="/icon.svg" alt="" width="30" height="30" />Markdown Archive Engine</a>
+      <nav aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#write">Writing</a>
+        <a href="#sites">Live sites</a>
+      </nav>
+      <a class="gh" href={repo} aria-label="GitHub"><GitHub /><span>GitHub</span></a>
+      <a class="btn" href="#start">Get started</a>
+    </div>
+  </header>
+
+  <Fragment slot="hero">
+    <div class="wrap">
+      <h1>A folder of Markdown.<br /><em>A site worth reading.</em></h1>
+      <p class="sub">
+        Push your notes to GitHub and they become a fast, searchable site. There’s nothing to configure, and your files
+        stay in your own repository.
+      </p>
+      <div class="cta">
+        <a class="btn" href="#start">Publish your notes</a>
+        <a class="btn alt" href={repo}><GitHub />View source</a>
+      </div>
+    </div>
+    <div class="window">
+      <div class="reader" id="reader">
+        <aside>
+          <strong>Algorithms notebook</strong>
+          <div class="tree">
+            <button data-file="README" aria-pressed="true">README</button>
+            <button data-file="sorting" aria-pressed="false">sorting</button>
+            <button data-file="graphs" aria-pressed="false">graphs</button>
+          </div>
+          <div class="theme">
+            <button data-theme-pick="light" aria-pressed="true" aria-label="Light theme"><Sun /></button>
+            <button data-theme-pick="dark" aria-pressed="false" aria-label="Dark theme"><Moon /></button>
+          </div>
+        </aside>
+        <div class="mid">
+          <div class="top">
+            <span id="path">README.md</span>
+            <div class="view" role="group" aria-label="Show as">
+              <button data-view="page" aria-pressed="true">Page</button>
+              <button data-view="source" aria-pressed="false">Markdown</button>
+            </div>
+          </div>
+          <div class="note" tabindex="0" role="region" aria-label="Sample note">
+            <div class="doc" data-note="README" data-as="page">
+              <h2>Algorithms notebook</h2>
+              <p>Short notes from class, one idea per page.</p>
+              <h3>Start here</h3>
+              <p><a>Sorting</a><br /><a>Graphs</a></p>
+              <h3>How to use this</h3>
+              <p>Read a page, then close it and explain it out loud.</p>
+            </div>
+            <pre class="raw" data-note="README" data-as="source" hidden set:text={readme} />
+            <div class="doc" data-note="sorting" data-as="page" hidden>
+              <h2>Insertion sort</h2>
+              <p>Take one card at a time and slide it into place.</p>
+              <h3>The code</h3>
+              <pre><span class="k">def</span> <span class="n">insertion_sort</span>(cards):
+    <span class="k">for</span> i <span class="k">in</span> <span class="n">range</span>(<span class="s">1</span>, <span class="n">len</span>(cards)):
+        <span class="k">while</span> i <span class="k">and</span> cards[i - <span class="s">1</span>] &gt; cards[i]:
+            cards[i - <span class="s">1</span>], cards[i] = cards[i], cards[i - <span class="s">1</span>]
+            i -= <span class="s">1</span></pre>
+              <h3>When to use it</h3>
+              <p>Small lists, or lists that are nearly sorted.</p>
+            </div>
+            <pre class="raw" data-note="sorting" data-as="source" hidden set:text={sorting} />
+            <div class="doc" data-note="graphs" data-as="page" hidden>
+              <h2>Breadth-first search</h2>
+              <p>Visit the closest neighbours first, then theirs.</p>
+              <h3>The order</h3>
+              <figure>
+                <svg class="diagram" viewBox="0 0 400 150" role="img" aria-label="Start leads to A and B, and both lead to Goal">
+                  <path d="M92 75C125 75 125 30 158 30M92 75C125 75 125 120 158 120M242 30C275 30 275 75 308 75M242 120C275 120 275 75 308 75" />
+                  <rect x="2" y="55" width="90" height="40" rx="9" /><rect x="158" y="10" width="84" height="40" rx="9" /><rect x="158" y="100" width="84" height="40" rx="9" /><rect x="308" y="55" width="90" height="40" rx="9" />
+                  <text x="47" y="80">Start</text><text x="200" y="35">A</text><text x="200" y="125">B</text><text x="353" y="80">Goal</text>
+                </svg>
+              </figure>
+              <h3>Good for</h3>
+              <p>Shortest paths when every step costs the same.</p>
+            </div>
+            <pre class="raw" data-note="graphs" data-as="source" hidden set:text={graphs} />
+          </div>
+        </div>
+        <aside aria-label="Outline">
+          <div id="outline"><a>Start here</a><a>How to use this</a></div>
+        </aside>
+      </div>
+    </div>
+    <p class="caption">A sample archive. Open a note, then switch to Markdown to see the file behind it.</p>
+  </Fragment>
+
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>1 file</dt><dd>to add to a repository you already have</dd></div>
+      <div><dt>6</dt><dd>public archives already built with it</dd></div>
+      <div><dt>Free</dt><dd>hosting for public repositories on GitHub Pages</dd></div>
+      <div><dt>MIT</dt><dd>licensed, so you can change anything</dd></div>
+    </dl>
+
+    <section class="sec" id="how">
+      <div class="head">
+        <h2>Push your notes. That’s the whole routine.</h2>
+        <p>Your repository holds only your files. GitHub fetches the engine, builds the site and publishes it.</p>
+      </div>
+      <div class="panel dots push">
+        <ol class="track" id="track">
+          <li class="lit"><div class="dotted"><Folder /></div><h3>Your repository</h3><p>Markdown, code, images and PDFs.</p></li>
+          <li><div class="dotted"><Workflow /></div><h3>GitHub Actions</h3><p>Starts on every push to main.</p></li>
+          <li><div class="dotted"><Hammer /></div><h3>The engine</h3><p>Builds the pages and a search index.</p></li>
+          <li><div class="dotted"><Globe /></div><h3>Your site</h3><p>Live on GitHub Pages.</p></li>
+        </ol>
+        <div class="ui run"><code id="line" aria-live="polite">$ git push</code><button class="btn" id="push">Push a change</button></div>
+      </div>
+      <p class="caption">A sped-up illustration. A real build takes longer.</p>
+    </section>
+
+    <section class="sec" id="write">
+      <div class="head">
+        <h2>Write plain Markdown. The details are handled.</h2>
+      </div>
+      <ul class="pairs">
+        <li>
+          <div class="src"><pre>Compare it with
+<b>[merge sort](merge.md#speed)</b></pre></div>
+          <div class="get"><p class="demo" style="margin-top:0;color:inherit">Compare it with <a href="#write">merge sort</a></p><h3>Links between files work</h3><p>A link that works on GitHub works on your site, right down to the heading.</p></div>
+        </li>
+        <li>
+          <div class="src"><pre><b>```c</b>
+int main(void) &#123;
+  puts("hello");
+&#125;
+<b>```</b></pre></div>
+          <div class="get"><div class="demo"><pre><span class="k">int</span> <span class="n">main</span>(<span class="k">void</span>) &#123;
+  <span class="n">puts</span>(<span class="s">"hello"</span>);
+&#125;</pre></div><h3>Code is highlighted</h3><p>In light and dark, with a copy button.</p></div>
+        </li>
+        <li>
+          <div class="src"><pre><b>```mermaid</b>
+flowchart LR
+  Idea --&gt; Draft --&gt; Note
+<b>```</b></pre></div>
+          <div class="get">
+            <div class="demo">
+              <svg class="diagram" viewBox="0 0 400 54" style="width:min(400px,100%)" role="img" aria-label="Idea leads to Draft, which leads to Note">
+                <path d="M102 27H148M250 27H296" /><rect x="2" y="7" width="100" height="40" rx="9" /><rect x="148" y="7" width="102" height="40" rx="9" /><rect x="296" y="7" width="102" height="40" rx="9" />
+                <text x="52" y="32">Idea</text><text x="199" y="32">Draft</text><text x="347" y="32">Note</text>
+              </svg>
+            </div>
+            <h3>Diagrams are drawn for you</h3><p>Describe one in Mermaid and it appears on the page.</p>
+          </div>
+        </li>
+        <li>
+          <div class="src"><pre>labs/
+  README.md
+  <b>main.c</b>
+  <b>report.pdf</b></pre></div>
+          <div class="get"><div class="demo attach"><span><FileCode />main.c</span><span><FileText />report.pdf</span></div><h3>Other files come along</h3><p>Source files, images and PDFs are published and listed beside their note.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div class="head"><h2>A calm place to read.</h2></div>
+      <div class="bento">
+        <article class="cell w3">
+          <div class="stage art" style="--pos:20% 96%;--zoom:220%">
+            <div class="ui pal">
+              <div><Search />neighbours<kbd>Ctrl K</kbd></div>
+              <ul>
+                <li>Breadth-first search<span>Visit the closest <mark>neighbours</mark> first, then theirs.</span></li>
+                <li>Grid puzzles<span>Each square has up to four <mark>neighbours</mark>.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="txt"><h3>Search every word</h3><p>The index is built with your site, so search needs no server and no outside service.</p></div>
+        </article>
+        <article class="cell w3">
+          <div class="stage art" style="--pos:90% 60%;--zoom:220%">
+            <div class="ui halves" aria-hidden="true"><div><h3>Trees</h3><i></i><i style="width:86%"></i><i style="width:60%"></i></div><div><h3>Trees</h3><i></i><i style="width:86%"></i><i style="width:60%"></i></div></div>
+          </div>
+          <div class="txt"><h3>Light, dark or automatic</h3><p>Readers can choose, or follow their system. Code and diagrams change too.</p></div>
+        </article>
+        <article class="cell">
+          <div class="stage"><ul class="urls"><li class="ui"><code>notes/sorting.md</code><code>/notes/sorting</code></li><li class="ui"><code>notes/README.md</code><code>/notes</code></li></ul></div>
+          <div class="txt"><h3>Folders become addresses</h3><p>Your file names are the links. The README at the top is your homepage.</p></div>
+        </article>
+        <article class="cell">
+          <div class="stage"><div class="ui copyable"><pre><span class="k">for</span> page <span class="k">in</span> notes:
+    <span class="n">publish</span>(page)</pre><Copy /></div></div>
+          <div class="txt"><h3>Copy code in one click</h3><p>Long lines scroll sideways, so indentation is always readable.</p></div>
+        </article>
+        <article class="cell">
+          <div class="stage"><ul class="ui outline"><li>Aim</li><li class="here">Method</li><li>Results</li><li>Questions</li></ul></div>
+          <div class="txt"><h3>Know where you are</h3><p>Files sit on the left and an outline on the right. On a phone, both slide in.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="sites">
+      <div class="head">
+        <h2>Already keeping real notebooks.</h2>
+        <p>These lab archives are all built with the engine. Open one and look around.</p>
+      </div>
+      <div class="sites">
+        <a href={`${sites}/Operating-Systems-Programs/`}><div class="shot" style="--pos:16% 82%"><Image src={os} alt="" width={1280} quality={85} /></div><div class="txt"><h3>OS Lab Archive</h3><p>Linux commands, shell scripts and C programs, session by session</p></div></a>
+        <a href={`${sites}/Java-Programs/`}><div class="shot" style="--pos:80% 60%"><Image src={java} alt="" width={900} quality={85} /></div><div class="txt"><h3>Java Lab Archive</h3><p>Experiments, notes and questions</p></div></a>
+        <a href={`${sites}/Python-Programs/`}><div class="shot" style="--pos:50% 96%"><Image src={python} alt="" width={900} quality={85} /></div><div class="txt"><h3>Python Programs</h3><p>Assignments, homework and practice</p></div></a>
+      </div>
+    </section>
+
+    <section class="sec" id="start">
+      <div class="close">
+        <div>
+          <h2>Put your notes online today.</h2>
+          <p>Already have a repository of Markdown? Add one workflow file and push. Starting fresh? One command sets up a new archive.</p>
+          <div class="cta"><a class="btn" href={workflow}>Get the workflow file</a><a class="btn alt" href={`${repo}#quick-start`}>Read the guide</a></div>
+        </div>
+        <ol class="ui steps">
+          <li><div>Copy the workflow to <code>.github/workflows/docs.yml</code>.</div></li>
+          <li><div>Push to <code>main</code>.</div></li>
+          <li><div>In Settings, then Pages, deploy from the <code>gh-pages</code> branch.</div></li>
+          <li><div>Or start a new archive:<div class="cmd"><code tabindex="0">{install}</code><button data-copy={install} aria-label="Copy the install command">Copy</button></div></div></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot" slot="footer">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="#top"><img src="/icon.svg" alt="" width="30" height="30" />Markdown Archive Engine</a>
+        <p>Folders of Markdown, published to GitHub Pages, by <a href="https://spreadsheets600.xyz">SpreadSheets600</a>.</p>
+      </div>
+      <ul>
+        <li><a href={repo}>Source code</a></li>
+        <li><a href={`${repo}#troubleshooting`}>Troubleshooting</a></li>
+        <li><a href={`${repo}/issues`}>Report a problem</a></li>
+        <li><a href={`${repo}/blob/main/LICENSE`}>MIT License</a></li>
+      </ul>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  import "../scripts/demo";
+  import "../scripts/copy";
+</script>
